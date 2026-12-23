@@ -1,0 +1,10 @@
+{
+  "name": "shelve",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Estensione Chromium per mettere da parte la tab corrente e ritrovarla per sito.",
+  "scripts": {
+    "test": "node dev/smoke.cjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Shelve",
+  "version": "0.2.0",
+  "description": "Mette da parte la tab che stai guardando e la ritrova nel pannello laterale, raggruppata per sito.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "storage", "sidePanel", "favicon", "contextMenus"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Metti da parte questa tab",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "commands": {
+    "save-current-tab": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Metti da parte la tab corrente"
+    }
+  }
+}
