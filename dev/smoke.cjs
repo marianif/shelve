@@ -278,7 +278,7 @@ function sheet(cdp, sessionId) {
   const popupTitle = await popup.text("#title");
   check("il popup legge la tab attiva", /Prima pagina/.test(popupTitle), popupTitle);
   check("il sito di destinazione è mostrato", (await popup.text("#site")) === "127.0.0.1");
-  check("il pulsante è pronto", /Metti da parte/.test(await popup.text("#save")));
+  check("il pulsante è pronto", /Set aside/.test(await popup.text("#save")));
   check("la secondaria mostra quanti link ci sono", (await popup.text("#panelCount")) === "");
 
   await popup.setScheme("light");
@@ -367,7 +367,7 @@ function sheet(cdp, sessionId) {
 
   popup = await openPopup();
   if (popup) {
-    check("il popup riconosce un link già salvato", /Sposta in cima/.test(await popup.text("#save")));
+    check("il popup riconosce un link già salvato", /Move to top/.test(await popup.text("#save")));
     check("la secondaria conta i link salvati", (await popup.text("#panelCount")) === "2");
     await popup.evaluate(`document.getElementById("save").click(); true`);
     await popup.waitFor("!document.getElementById('done').hidden", 10000);

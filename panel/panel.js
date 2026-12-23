@@ -107,13 +107,13 @@ function visibleItems() {
 function groupsOf(shown) {
   const map = new Map();
   for (const item of shown) {
-    const key = item.site || "senza dominio";
+    const key = item.site || "no domain";
     if (!map.has(key)) map.set(key, []);
     map.get(key).push(item);
   }
   const groups = [...map.entries()].map(([site, entries]) => ({ site, entries }));
   groups.sort((a, b) => {
-    if (alphabetical) return a.site.localeCompare(b.site, "it");
+    if (alphabetical) return a.site.localeCompare(b.site, "en");
     return newestOf(b.entries) - newestOf(a.entries);
   });
   return groups;
@@ -144,8 +144,8 @@ async function render() {
   empty.hidden = shown.length > 0;
   empty.textContent =
     items.length === 0
-      ? "Ancora niente. Apri una pagina e premi l'icona di Shelve nella barra del browser."
-      : "Nessun link corrisponde alla ricerca.";
+      ? "Nothing here yet. Open a page and click the Shelve icon in the browser toolbar."
+      : "No links match your search.";
 
   $("count").textContent =
     shown.length === items.length ? String(items.length) : `${shown.length}/${items.length}`;
@@ -164,7 +164,7 @@ function groupSection({ site, entries }, thumbs) {
   toggle.type = "button";
   toggle.className = "gtoggle";
   toggle.innerHTML = SVG.chevron;
-  toggle.title = isCollapsed ? "Apri il gruppo" : "Chiudi il gruppo";
+  toggle.title = isCollapsed ? "Open group" : "Close group";
   toggle.setAttribute("aria-expanded", String(!isCollapsed));
   toggle.addEventListener("click", () => {
     const next = !collapsed.has(site);
@@ -173,7 +173,7 @@ function groupSection({ site, entries }, thumbs) {
     writeCollapsed();
     section.classList.toggle("collapsed", next);
     toggle.setAttribute("aria-expanded", String(!next));
-    toggle.title = next ? "Apri il gruppo" : "Chiudi il gruppo";
+    toggle.title = next ? "Open group" : "Close group";
   });
 
   const favicon = document.createElement("img");
@@ -195,8 +195,8 @@ function groupSection({ site, entries }, thumbs) {
   const openAll = document.createElement("button");
   openAll.type = "button";
   openAll.className = "gopen";
-  openAll.textContent = "Apri tutte";
-  openAll.title = `Apri ${entries.length} ${entries.length === 1 ? "tab" : "tab"} di ${site}`;
+  openAll.textContent = "Open all";
+  openAll.title = `Open ${entries.length} ${entries.length === 1 ? "tab" : "tabs"} in ${site}`;
   openAll.addEventListener("click", () => openAllOf(entries));
 
   head.append(toggle, favicon, name, count, openAll);
@@ -271,21 +271,21 @@ function itemRow(item, blob) {
   const copy = document.createElement("button");
   copy.type = "button";
   copy.dataset.act = "copy";
-  copy.title = "Copia il link";
+  copy.title = "Copy link";
   copy.innerHTML = SVG.copy;
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(item.url);
-      toast("Link copiato.");
+      toast("Link copied.");
     } catch {
-      toast("Il browser non ha concesso la copia.");
+      toast("The browser did not allow copying.");
     }
   });
 
   const remove = document.createElement("button");
   remove.type = "button";
   remove.dataset.act = "del";
-  remove.title = "Elimina";
+  remove.title = "Delete";
   remove.innerHTML = SVG.trash;
   remove.addEventListener("click", () => deleteWithUndo(item));
 
@@ -305,7 +305,7 @@ function openAllOf(entries) {
   for (const item of entries) {
     chrome.tabs.create({ url: item.url, active: false });
   }
-  toast(`${entries.length} tab aperte.`);
+  toast(`${entries.length} ${entries.length === 1 ? "tab" : "tabs"} opened.`);
 }
 
 async function deleteWithUndo(item) {
@@ -322,8 +322,8 @@ async function deleteWithUndo(item) {
   await render();
   await paintQuota();
 
-  toast("Eliminato.", {
-    label: "Annulla",
+  toast("Deleted.", {
+    label: "Undo",
     run: async () => {
       await putItem(item);
       if (blob) await putThumb(item.id, blob).catch(() => {});
@@ -345,7 +345,7 @@ async function doExport() {
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    toast(`${payload.items.length} link esportati.`);
+    toast(`${payload.items.length} ${payload.items.length === 1 ? "link" : "links"} exported.`);
   } catch (error) {
     toast(String(error?.message || error));
   }
@@ -360,7 +360,7 @@ async function doImport(event) {
     const payload = JSON.parse(await file.text());
     const result = await importLibrary(payload, { merge: true });
     await refresh();
-    toast(result.added ? `${result.added} link importati.` : "Nessun link nuovo: c'erano già tutti.");
+    toast(result.added ? `${result.added} ${result.added === 1 ? "link" : "links"} imported.` : "No new links: they were all already there.");
   } catch (error) {
     toast(String(error?.message || error));
   }
@@ -370,18 +370,18 @@ async function paintQuota() {
   try {
     const state = await usage();
     $("quota").textContent = quotaLine(state);
-    $("quota").title = "Spazio usato nella sincronizzazione del browser";
+    $("quota").title = "Space used in browser sync";
   } catch {
     $("quota").textContent = "";
   }
 }
 
 function paintSort() {
-  $("sort").textContent = alphabetical ? "A–Z" : "Recenti";
+  $("sort").textContent = alphabetical ? "A–Z" : "Recent";
   $("sort").classList.toggle("on", alphabetical);
   $("sort").title = alphabetical
-    ? "Ordinato per nome del sito: clicca per tornare ai più recenti"
-    : "Ordinato per data: clicca per ordinare per nome del sito";
+    ? "Sorted by site name: click to go back to most recent"
+    : "Sorted by date: click to sort by site name";
 }
 
 /* -------------------------------- Toast ---------------------------------- */

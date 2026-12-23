@@ -16,7 +16,7 @@ async function boot() {
   const url = tab?.url || "";
   const title = (tab?.title || "").trim();
 
-  $("title").textContent = title || hostOf(url) || "Nessuna pagina";
+  $("title").textContent = title || hostOf(url) || "No page";
   $("host").textContent = hostOf(url);
 
   if (url) {
@@ -37,8 +37,8 @@ async function boot() {
 
   const existing = await findByUrl(url);
   if (existing) {
-    $("save").textContent = "Sposta in cima";
-    setHint(`Già messo da parte ${when(existing.savedAt)}.`);
+    $("save").textContent = "Move to top";
+    setHint(`Already set aside ${when(existing.savedAt)}.`);
     if (existing.note) $("note").value = existing.note;
   }
 
@@ -51,7 +51,7 @@ $("form").addEventListener("submit", async (event) => {
   const label = button.textContent;
 
   button.disabled = true;
-  button.textContent = "Salvo…";
+  button.textContent = "Saving…";
   setHint("");
 
   try {
@@ -61,7 +61,7 @@ $("form").addEventListener("submit", async (event) => {
     });
 
     if (!result || !result.ok) {
-      throw new Error(result?.error || "Salvataggio non riuscito.");
+      throw new Error(result?.error || "Save failed.");
     }
 
     saved = result.item;
@@ -71,10 +71,10 @@ $("form").addEventListener("submit", async (event) => {
     $("done").hidden = false;
 
     let text = result.duplicate
-      ? "Già c'era: spostato in cima."
-      : `Messo da parte in ${result.item.site}.`;
+      ? "Already there: moved to the top."
+      : `Set aside in ${result.item.site}.`;
     if (!result.duplicate && !result.thumb) {
-      text += " Senza anteprima: il browser non l'ha concessa.";
+      text += " Without preview: the browser didn't grant it.";
     }
     $("doneText").textContent = text;
 
@@ -101,7 +101,7 @@ async function openPanel() {
     if (tab?.windowId !== undefined) {
       await chrome.sidePanel.open({ windowId: tab.windowId });
     } else {
-      throw new Error("nessuna finestra");
+      throw new Error("no window");
     }
   } catch {
     await chrome.tabs.create({ url: chrome.runtime.getURL("panel/panel.html") });
@@ -115,7 +115,7 @@ async function paintQuota() {
     $("quota").textContent = quotaLine(state);
     $("panelCount").textContent = state.count ? String(state.count) : "";
   } catch {
-    /* il contatore non è essenziale */
+    /* the counter is not essential */
   }
 }
 

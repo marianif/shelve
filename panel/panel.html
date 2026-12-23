@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Shelve</title>
@@ -14,15 +14,15 @@
         <h1>Shelve</h1>
         <span id="count" class="count"></span>
       </div>
-      <button id="menuBtn" class="iconbtn" type="button" title="Altro" aria-label="Altro">⋯</button>
+      <button id="menuBtn" class="iconbtn" type="button" title="More" aria-label="More">⋯</button>
     </header>
 
     <div class="tools">
       <div class="search">
-        <input id="q" type="search" placeholder="Cerca nei link" autocomplete="off" spellcheck="false" />
-        <button id="clearQ" class="clear" type="button" hidden aria-label="Pulisci la ricerca">✕</button>
+        <input id="q" type="search" placeholder="Search links" autocomplete="off" spellcheck="false" />
+        <button id="clearQ" class="clear" type="button" hidden aria-label="Clear search">✕</button>
       </div>
-      <button id="sort" class="sortbtn" type="button" title="Cambia ordinamento">Recenti</button>
+      <button id="sort" class="sortbtn" type="button" title="Change sorting">Recent</button>
     </div>
 
     <main id="list" class="list"></main>
@@ -31,15 +31,15 @@
     <footer class="foot"><span id="quota"></span></footer>
 
     <div id="menu" class="menu" hidden>
-      <button id="exp" type="button">Esporta la libreria</button>
-      <button id="imp" type="button">Importa un export</button>
+      <button id="exp" type="button">Export library</button>
+      <button id="imp" type="button">Import an export</button>
       <input id="file" type="file" accept="application/json,.json" hidden />
-      <p class="menuNote">I link sincronizzano col browser. Le miniature restano su questo computer.</p>
+      <p class="menuNote">Links sync with your browser. Thumbnails stay on this computer.</p>
     </div>
 
     <div id="toast" class="toast" hidden>
       <span id="toastText"></span>
-      <button id="toastAct" type="button" hidden>Annulla</button>
+      <button id="toastAct" type="button" hidden>Undo</button>
     </div>
 
     <script type="module" src="panel.js"></script>

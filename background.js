@@ -8,7 +8,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create(
     {
       id: "save-tab",
-      title: "Metti da parte questa pagina",
+      title: "Set this page aside",
       contexts: ["page", "selection"]
     },
     () => void chrome.runtime.lastError
@@ -46,11 +46,11 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
 
 async function saveActiveTab({ note = "" } = {}) {
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-  if (!tab) return { ok: false, error: "Nessuna tab attiva." };
+  if (!tab) return { ok: false, error: "No active tab." };
 
   const url = tab.url || "";
   if (!isSavable(url)) {
-    return { ok: false, error: "Questa pagina non si può mettere da parte.", restricted: true };
+    return { ok: false, error: "This page can't be set aside.", restricted: true };
   }
 
   const title = (tab.title || "").trim() || hostOf(url) || url;
@@ -143,13 +143,13 @@ function flashBadge(text, color = "#3a3a38") {
 function readable(error) {
   const message = String(error?.message || error || "");
   if (/QUOTA_BYTES_PER_ITEM/i.test(message)) {
-    return "Questa voce è troppo grande per la sincronizzazione.";
+    return "This item is too large to sync.";
   }
   if (/QUOTA_BYTES/i.test(message)) {
-    return "Spazio di sincronizzazione esaurito: esporta la libreria e libera qualche link.";
+    return "Sync storage is full: export the library and free up some links.";
   }
   if (/MAX_ITEMS/i.test(message)) {
-    return "Hai raggiunto il numero massimo di voci sincronizzabili.";
+    return "You reached the maximum number of syncable items.";
   }
-  return message || "Non sono riuscito a salvare.";
+  return message || "Could not save.";
 }
