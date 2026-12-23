@@ -1,112 +1,83 @@
 # Shelve
 
-Estensione Chromium (Chrome, Brave, Edge) che mette da parte la tab che stai
-guardando e la ritrova in un pannello laterale, raggruppata per sito.
+A Chromium extension (Chrome, Brave, Edge) that sets aside the tab you are looking at and brings it back in a side panel, grouped by site.
 
-*Set the current tab aside and find it again in a side panel, grouped by site — a Chromium MV3 extension for Chrome, Brave and Edge.*
+Manifest V3, no dependencies, no bundler, no server.
 
-Manifest V3, nessuna dipendenza, nessun bundler, nessun server.
+## Install
 
-## Installare
+1. Open `chrome://extensions` (on Brave: `brave://extensions`)
+2. Turn on **Developer mode** (top right)
+3. Click **Load unpacked** and pick this folder
+4. Pin the icon to the toolbar (puzzle icon → pin on *Shelve*)
 
-1. Apri `chrome://extensions` (su Brave: `brave://extensions`)
-2. Attiva **Modalità sviluppatore** in alto a destra
-3. **Carica estensione non pacchettizzata** e scegli questa cartella
-4. Fissa l'icona nella barra degli strumenti (puzzle → spillo su *Shelve*)
+If you already had the previous version loaded, just reload the extension: the internal storage name stays `da-parte`, so saved links remain.
 
-Se avevi già la versione precedente caricata, basta ricaricare l'estensione:
-il nome interno del magazzino resta `da-parte`, quindi i link salvati restano.
+## Use
 
-## Usare
-
-| Azione | Come |
+| Action | How |
 | --- | --- |
-| Mettere da parte la tab corrente | Clic sull'icona, eventuale nota, **Metti da parte** |
-| Salvare senza aprire niente | `Cmd+Shift+Y` (`Ctrl+Shift+Y` su Windows/Linux) |
-| Salvare dal menu contestuale | Tasto destro sulla pagina → *Metti da parte questa pagina* |
-| Aprire la libreria | **Apri il pannello** in fondo al popup |
-| Cercare | Campo di ricerca nel pannello (titolo, URL, sito, nota) |
-| Aprire tutte le tab di un sito | *Apri tutte* sull'intestazione del gruppo |
-| Eliminare | Icona cestino sulla riga, con **Annulla** per 6 secondi |
-| Esportare / importare | ⋯ in alto a destra nel pannello |
+| Set the current tab aside | Click the icon, add a note if you want, then **Set aside** |
+| Save without opening anything | `Cmd+Shift+Y` (`Ctrl+Shift+Y` on Windows/Linux) |
+| Save from the context menu | Right-click the page → *Set this page aside* |
+| Open the library | **Open the panel** at the bottom of the popup |
+| Search | Search field in the panel (title, URL, site, note) |
+| Open all tabs of a site | *Open all* on the group header |
+| Delete | Trash icon on the row, with **Undo** for 6 seconds |
+| Export / import | ⋯ at the top right of the panel |
 
-Il salvataggio è idempotente: se l'URL è già dentro, la voce torna in cima
-invece di duplicarsi (il confronto ignora l'ancora `#...`).
+Saving is idempotent: if the URL is already there, the entry moves to the top instead of being duplicated (the comparison ignores the `#...` fragment).
 
-## Dove stanno i dati
+## Where the data lives
 
-- **Link, titolo, sito, data, nota** → `chrome.storage.sync`, quindi seguono
-  l'account del browser su tutti i computer dove la sincronizzazione è attiva.
-- **Miniature** → IndexedDB locale, perché non entrano nei limiti della
-  sincronizzazione.
+- **Links, title, site, date, note** → `chrome.storage.sync`, so they follow the browser account across computers where sync is enabled.
+- **Thumbnails** → local IndexedDB, because they do not fit the sync limits.
 
-Il limite vero di `chrome.storage.sync` è **100 KB totali e 8 KB per voce**:
-con URL, titolo e data si arriva a **300–400 link**, e le note riducono il
-margine. Il pannello mostra lo spazio usato in basso; quando si avvicina al
-tetto, esporta e libera qualcosa. Le miniature non viaggiano: su un altro
-computer i link ci sono, le anteprime no (si vede la favicon).
+The real limit of `chrome.storage.sync` is **100 KB total and 8 KB per item**: with URL, title and date you get to roughly **300–400 links**, and notes shrink that margin. The panel shows the used space at the bottom; when it gets close to the ceiling, export and free something up. Thumbnails do not travel: on another computer the links are there, the previews are not (you see the favicon).
 
-Su Brave la sincronizzazione delle estensioni non è collegata a Brave Sync:
-`storage.sync` funziona come magazzino con gli stessi limiti, ma resta su quel
-computer. In quel caso l'export JSON è il modo per spostare la libreria.
+On Brave, extension sync is not connected to Brave Sync: `storage.sync` works as a store with the same limits, but it stays on that computer. In that case JSON export is the way to move the library.
 
-## Cosa non fa, per scelta
+## What it does not do, by choice
 
-- Non legge il contenuto delle pagine e non chiede permessi sui siti: prende
-  solo URL, titolo e uno screenshot del viewport. Se lo screenshot non è
-  possibile (PDF, pagine del browser, finestra non a fuoco) resta la favicon.
-- Niente raccolte manuali: il raggruppamento è per dominio registrabile, quindi
-  `docs.github.com` e `github.com` stanno insieme. Lo schema lascia spazio per
-  aggiungerle senza migrazioni.
-- Niente lettore integrato: il pannello apre i link in una tab.
+- It does not read page content and does not request site permissions: it only takes the URL, the title and a viewport screenshot. If a screenshot is not possible (PDF, browser pages, window not focused) the favicon remains.
+- No manual collections: grouping is by registrable domain, so `docs.github.com` and `github.com` stay together. The schema leaves room to add them without migrations.
+- No built-in reader: the panel opens links in a tab.
 
-## Prossimi passi
+## Next steps
 
-- **Compatibilità con OpenAI e Claude** (requisito segnato il 23 dic 2026):
-  Shelve dovrà essere compatibile anche con i modelli OpenAI e Anthropic Claude.
-  Ambito e comportamento (quale funzione dell'estensione li usa) saranno definiti
-  in una spec dedicata; al momento il codice non chiama nessun LLM.
-- **Chrome Web Store**: pubblicazione rimandata in attesa dell'account
-  sviluppatore.
+- **OpenAI and Claude compatibility** (requirement recorded on 23 Dec 2026): Shelve must become compatible with OpenAI and Anthropic Claude models too. Scope and behavior (which extension feature uses them) will be defined in a dedicated spec; right now the code calls no LLM.
+- **Chrome Web Store**: publication postponed until the developer account is set up.
 
-## Prova automatica
+## Automated test
 
 ```sh
-node dev/smoke.cjs          # oppure: npm test
+node dev/smoke.cjs          # or: npm test
 ```
 
-Apre un Chromium con l'estensione caricata, guida il popup vero via DevTools
-Protocol, salva due pagine su due siti, verifica sync, miniature, duplicati,
-ricerca, gruppi, eliminazione con annulla, export, import e l'apertura del
-pannello da un clic vero. Le schermate finiscono in `dev/shots/`.
+It opens a Chromium with the extension loaded, drives the real popup over the DevTools Protocol, saves two pages on two sites, and checks sync, thumbnails, duplicates, search, groups, delete with undo, export, import and opening the panel from a real click. Screenshots end up in `dev/shots/`.
 
-Il test carica una copia con `tabs` e `<all_urls>` in più: in headless non
-esiste il clic che concede `activeTab`, quindi il popup non vedrebbe l'URL.
-La build vera resta con i soli permessi `activeTab`, `storage`, `sidePanel`,
-`favicon`, `contextMenus`.
+The test loads a copy with extra `tabs` and `<all_urls>` permissions: in headless there is no click granting `activeTab`, so the popup would not see the URL. The real build keeps only `activeTab`, `storage`, `sidePanel`, `favicon`, `contextMenus`.
 
-## Struttura
+## Layout
 
 ```
 manifest.json
-background.js        service worker: salvataggio, screenshot, scorciatoia, menu
-lib/store.js         link su storage.sync, miniature su IndexedDB, export/import
-lib/sites.js         dominio registrabile (docs.github.com -> github.com)
-lib/ui.js            favicon locale, date in italiano, quota
-popup/               popup di salvataggio
-panel/               pannello laterale: gruppi, ricerca, azioni
-assets/icons/        icone generate da scripts/make-icons.mjs
-dev/smoke.cjs        prova end-to-end in Chromium
+background.js        service worker: saving, screenshot, shortcut, menu
+lib/store.js         links on storage.sync, thumbnails on IndexedDB, export/import
+lib/sites.js         registrable domain (docs.github.com -> github.com)
+lib/ui.js            local favicon, dates, quota
+popup/               save popup
+panel/               side panel: groups, search, actions
+assets/icons/        icons generated by scripts/make-icons.mjs
+dev/smoke.cjs        end-to-end test in Chromium
 ```
 
-Le icone si rigenerano con `node scripts/make-icons.mjs`.
+Icons are regenerated with `node scripts/make-icons.mjs`.
 
-## Interfaccia
+## Interface
 
-Solo carta e inchiostro: nessun colore di marca. Il colore in pagina lo
-portano le favicon e le miniature. L'azione primaria è un blocco pieno
-(inchiostro su chiaro, carta su scuro), la secondaria è un fantasma con bordo.
+Paper and ink only: no brand color. The color on the page comes from favicons and thumbnails. The primary action is a solid block (ink on light, paper on dark); the secondary action is a bordered ghost.
 
-## Licenza
+## License
 
-MIT — Copyright (c) 2026 Federica Mariani. Vedi [LICENSE](LICENSE).
+MIT — Copyright (c) 2026 Federica Mariani. See [LICENSE](LICENSE).
